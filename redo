@@ -1,6 +1,6 @@
 #!/bin/bash
 
-version="2.7"
+version="2.7.1"
 
 set -eu
 shopt -s nullglob
@@ -211,7 +211,8 @@ for arg in "$@"; do
 			[[ $arg == */ ]] || arg+=/
 			indir+=("${arg:1}")
 			continue
-		elif [[ $arg == *[\[*?\]]*/*? || $arg == *?/*[\[*?\]]* ]]; then
+		elif [[ $arg == *[*?]*/*? || $arg == *?/*[*?]* || $arg == *\[*?\]*/*? || \
+			$arg == *?/*\[*?\]* ]]; then
 			dirglob=1
 			[[ $arg == *//* ]] && pat="/${arg##*//}" || pat="/*"
 			files=(${arg//"//"//})
